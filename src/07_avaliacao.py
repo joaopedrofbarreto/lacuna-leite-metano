@@ -83,7 +83,16 @@ def main():
     }
     lacunas = {d: np.log(np.maximum(m / ini["prod"], 1)).values for d, m in metas.items()}
 
-    # bootstrap pareado: as mesmas reamostras de municípios para todas as definições
+    tabs = []
+    for nome, g in [("ganho_vs_Brasil", ganho),
+                    ("ganho_vs_propria_regiao",
+                     (cresc - cresc.groupby(ini["cod_ri"]).transform("median")).values)]:
+        tabs.append(avaliar(lacunas, g, nome))
+    pd.concat(tabs).to_csv(SAIDA / f"avaliacao_pares_q{int(Q * 100)}.csv", index=False)
+
+
+def avaliar(lacunas, ganho, nome):
+    """Bootstrap pareado: as mesmas reamostras para todas as definições."""
     rng = np.random.default_rng(SEMENTE)
     n = len(ganho)
     boot = {d: np.empty(N_BOOT) for d in lacunas}
@@ -91,27 +100,24 @@ def main():
         idx = rng.integers(0, n, n)
         for d, lac in lacunas.items():
             boot[d][b] = spearmanr(lac[idx], ganho[idx]).correlation
-
+    rho_a = spearmanr(lacunas["A_regiao"], ganho).correlation
     linhas = []
     for d, lac in lacunas.items():
         rho = spearmanr(lac, ganho).correlation
         lo, hi = np.percentile(boot[d], [2.5, 97.5])
         dif = boot[d] - boot["A_regiao"]
         p = 1.0 if d == "A_regiao" else min(1.0, 2 * min((dif <= 0).mean(), (dif >= 0).mean()))
-        linhas.append({"definicao": d, "rho": round(rho, 3),
-                       "ic95": f"[{lo:.3f}; {hi:.3f}]",
-                       "dif_vs_A": round(rho - spearmanr(lacunas['A_regiao'], ganho).correlation, 3),
+        linhas.append({"resultado": nome, "definicao": d, "rho": round(rho, 3),
+                       "ic95": f"[{lo:.3f}; {hi:.3f}]", "dif_vs_A": round(rho - rho_a, 3),
                        "p_bruto": p})
     tab = pd.DataFrame(linhas)
     outras = tab.definicao != "A_regiao"
     tab.loc[outras, "p_holm"] = holm(tab.loc[outras, "p_bruto"].values)
-    tab["p_bruto"] = tab["p_bruto"].round(4)
-    tab["p_holm"] = tab["p_holm"].round(4)
-
-    print(f"=== Validade das definições de pares (meta = quantil {Q}, {n} municípios, "
+    tab[["p_bruto", "p_holm"]] = tab[["p_bruto", "p_holm"]].round(4)
+    print(f"\n=== Validade das definições ({nome}; meta = quantil {Q}; {n} municípios; "
           f"{N_BOOT} reamostras) ===")
-    print(tab.to_string(index=False))
-    tab.to_csv(SAIDA / f"avaliacao_pares_q{int(Q * 100)}.csv", index=False)
+    print(tab.drop(columns="resultado").to_string(index=False))
+    return tab
 
 
 if __name__ == "__main__":
