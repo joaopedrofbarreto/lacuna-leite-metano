@@ -1,0 +1,4 @@
+criterio,municipios,pct_leite,pct_potencial_mediana,mil_t_sem_eles_mediana,pct_potencial_p75,mil_t_sem_eles_p75,pct_potencial_p90,mil_t_sem_eles_p90
+produtividade < 500 L/vaca/ano,350,0.6,12.6,58.1,8.8,116.4,7.7,182.4
+vacas ordenhadas < 4% do rebanho (25% mais baixos),1372,8.4,14.6,56.8,13.6,110.3,13.5,170.8
+qualquer um dos dois,1590,8.8,23.7,50.7,19.8,102.3,18.8,160.4
