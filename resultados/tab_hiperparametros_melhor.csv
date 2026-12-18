@@ -1,0 +1,4 @@
+resultado,definicao,rho,ic95,dif_vs_A,p_bruto,p_holm
+ganho_vs_propria_regiao (melhor hiperparâmetro),A_regiao,0.39,[0.366; 0.415],0.0,1.0,
+ganho_vs_propria_regiao (melhor hiperparâmetro),C_melhor,0.289,[0.264; 0.313],-0.101,0.0,0.0
+ganho_vs_propria_regiao (melhor hiperparâmetro),D_melhor,0.412,[0.389; 0.437],0.022,0.004,0.004

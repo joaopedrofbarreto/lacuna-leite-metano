@@ -1,0 +1,9 @@
+resultado,definicao,rho,ic95,dif_vs_A,p_bruto,p_holm
+ganho_vs_Brasil,A_regiao,0.271,[0.247; 0.298],0.0,1.0,
+ganho_vs_Brasil,B_k150,0.305,[0.281; 0.330],0.034,0.006,0.006
+ganho_vs_Brasil,C_modelo,0.342,[0.317; 0.365],0.07,0.0,0.0
+ganho_vs_Brasil,D_hibrido,0.247,[0.223; 0.274],-0.024,0.002,0.004
+ganho_vs_propria_regiao,A_regiao,0.39,[0.366; 0.415],0.0,1.0,
+ganho_vs_propria_regiao,B_k150,0.265,[0.239; 0.290],-0.125,0.0,0.0
+ganho_vs_propria_regiao,C_modelo,0.287,[0.262; 0.311],-0.103,0.0,0.0
+ganho_vs_propria_regiao,D_hibrido,0.394,[0.370; 0.419],0.004,0.602,0.602
